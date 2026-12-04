@@ -1,0 +1,28 @@
+# Neutral theme. Copy this file to theme/<name>.yaml, change it, and set `theme: <name>` in a script.
+# `brand` is the annotation colour too: the 1-fps check looks for it, so keep it saturated and rare in your app.
+name: neutral
+lang: en
+colors:
+  ink: "#111827"          # text, subtitle pill
+  muted: "#6b7280"
+  canvas: "#ffffff"       # cards
+  stage: "#f3f4f6"        # background behind the app
+  line: "#e5e7eb"
+  ghost: "#cbd5e1"        # empty tray slots
+  brand: "#6d5dfc"        # rings, pins, badges, checks
+  brand_text: "#4b3fd6"   # brand-coloured words
+  brand_soft: "#efedff"   # tags, chips, the "after" panel
+  on_brand: "#ffffff"     # numbers on pins and badges
+  before: "#c2410c"       # the old way: before tag, `tone: before` marks
+  before_soft: "#fff4ec"
+  before_line: "#f0b48f"
+  before_ink: "#7c2d12"
+  dim: "rgba(17,24,39,0.42)"  # spotlight
+brand:
+  name: Your Product      # a script's `brand:` key overrides it
+  mark: |
+    <svg class="mk" viewBox="0 0 32 32" width="{s}" height="{s}"><rect x="2" y="2" width="28" height="28" rx="9" fill="#6d5dfc"/><path d="M10 16.5l4.2 4.2L22.5 12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  wordmark: '<span class="wm">{name}</span>'
+strings:
+  en: {before: Before, after: After, step: "Step {n} of {m}", summary: In short}
+  th: {before: ก่อน, after: หลัง, step: "ขั้นที่ {n} จาก {m}", summary: สรุป}

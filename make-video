@@ -1,0 +1,7 @@
+#!/bin/sh
+# One command: script in, video out.  ./make-video scripts/<id>.yaml [--out DIR] [--tts auto|kaggle|colab|local|space|fake] [--no-render]
+set -e
+kit=$(cd "$(dirname "$0")" && pwd)
+py="$kit/.venv/bin/python"
+[ -x "$py" ] || { echo "run ./setup.sh first" >&2; exit 2; }
+exec "$py" "$kit/kit/build.py" "$@"

@@ -1,0 +1,10 @@
+.venv*/
+cache/
+work/
+out/
+bin/
+voice/*.wav
+voice/*.txt
+__pycache__/
+.DS_Store
+*.log

@@ -1,0 +1,63 @@
+# Quote any line that has a comma: in a [flow, list] YAML splits it.
+# Sample: a feature video for the self-made demo app in examples/tiny-tasks (capture: bun examples/tiny-tasks/capture.ts).
+id: tiny-tasks
+capture: examples/tiny-tasks/capture
+lang: en
+brand: Tiny Tasks
+layout: rail                          # app framed on the left, numbered rail on the right, progress bar, cursor
+title: Add a task in two taps
+short: Add a task
+blurb: |
+  New in Tiny Tasks: press New task, type what needs doing, pick a day and save.
+  Every task now lands in one list with its due date, so nothing gets lost in chats or sticky notes.
+tray:                                 # the running tally under the rail: one card per item
+  items: [{t: Call the printer, d: Wed}, {t: Send the invoice, d: Thu}, {t: Book the venue, d: Fri}]
+  states: {check: Has a due date}
+scenes:
+  - type: title
+    kicker: Tiny Tasks
+    headline: Add a task in two taps
+    sub: One list, and every task has a due date
+    say: Now you can add a task in two taps.
+  - type: before_after
+    before: Before, tasks hid in chats and sticky notes
+    items: [sticky note, chat message, email to self]
+    after: Now, every task is in one list
+    tidy: Book the venue · Friday
+    after_line: 1
+    say: [Tasks used to hide in chats and sticky notes., Now every task lives in one list.]
+  - type: step
+    shot: list
+    focus: [new, list]
+    phase: Your week
+    say: Press New task.
+    marks:
+      - {target: new, label: "Press **New task**", click: true}
+    tray: {light: [0, 1], check: [0, 1], caption: This week}
+  - type: step
+    shot: dialog
+    focus: [dialog]
+    phase: Add
+    say: [Type what needs doing., Then pick a day.]
+    marks:
+      - {target: title, label: Type the task}
+      - {target: days, label: Pick a due date, line: 1}
+  - type: step
+    shot: filled
+    focus: [dialog]
+    phase: Add
+    say: Press Save.
+    marks:
+      - {target: save, label: "Press **Save**", click: true}
+  - type: step
+    shot: saved
+    focus: [list, count]
+    phase: Done
+    say: ["It is on your list, with its due date.", Nothing gets lost.]
+    marks:
+      - {target: fresh, label: Your new task}
+      - {target: due, label: "Due **Friday**", line: 1}
+    tray: [{line: 0, light: [2], caption: Added}, {line: 1, check: [2]}]
+  - type: summary
+    bullets: [One list for every task, A due date on each one, Two taps to add]
+    say: ["In short, one list for every task.", And every task has a date.]

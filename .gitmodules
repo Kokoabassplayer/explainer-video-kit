@@ -1,0 +1,3 @@
+[submodule "vendor/clean-voice"]
+	path = vendor/clean-voice
+	url = https://github.com/Kokoabassplayer/clean-voice.git
