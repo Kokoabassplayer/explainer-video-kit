@@ -30,7 +30,8 @@ fi
 
 # 3. deep-filter (official v0.5.6 release binary, SHA-256 pinned in clean-voice) -> bin/deep-filter
 df=$(.venv/bin/python -c "import sys; sys.path.insert(0, 'vendor/clean-voice/scripts'); import clean_voice; print(clean_voice.deep_filter())")
-mkdir -p bin && ln -sf "$df" bin/deep-filter
+mkdir -p bin
+[ -e bin/deep-filter ] || ln -s "$df" bin/deep-filter   # an existing binary is left alone
 echo "deep-filter: $df (checksum verified)"
 
 # 4. optional extras
